@@ -1,0 +1,83 @@
+
+/* ==============================
+   CSS Variables
+============================== */
+
+:root {
+    --primary-color: #198754;
+    --primary-dark: #146c43;
+    --background-color: #ffffff;
+    --calculator-bg: #ebe8d5;
+    --text-color: #222222;
+    --secondary-text: #666666;
+    --border-color: #c8c5b8;
+    --saving-color: #c4a332;
+    --reset-color: #6c757d;
+    --white-color: #ffffff;
+}
+
+/* ==============================
+   Global Reset
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==============================
+   Body
+============================== */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+/* ==============================
+   Main Container
+============================== */
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 15px;
+}
+
+/* ==============================
+   Page Header
+============================== */
+
+.page-header {
+    margin-bottom: 15px;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    font-size: 14px;
+    color: var(--secondary-text);
+}
+
+/* ==============================
+   Global Form Elements
+============================== */
+
+button,
+input,
+select {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+button {
+    cursor: pointer;
+}
