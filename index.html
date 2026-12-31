@@ -8,8 +8,8 @@
     <title>Discount Calculator</title>
 
     <!------Css Files----------->
-    <link rel="stylessheet" href="css/style.css">
-    <link rel="stylessheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
 
     <!-------------JavaScript File-------------->
     <script src="js/script.js" defer></script>
@@ -143,7 +143,7 @@
     data-discount="40">40%</button>
 
     <button type="button"
-    class="quicl-btn"
+    class="quick-btn"
     data-discount="50">50%</button>
 
     <button type="button"
@@ -153,9 +153,9 @@
 
         <!----Sales Text---->
         <div class="form-group">
-            <label for="sales-text">
-                Sales tax(optional)
-            </label>
+           <label for="sales-tax">
+    Sales tax (optional)
+</label>
             <div class="input-wrapper">
                 <input type="number"
                 id="sales-tax"
@@ -249,11 +249,11 @@
         <h2 id="result-title">Final price</h2>
         <div class="final-price-wrapper">
 
-            <output type ="final-price"
-            for="original-price discount sales-tax"
-            aria-live="polite">
-            ₹1,080.00
-        </output>
+            <output id="final-price"
+        for="original-price discount sales-tax"
+        aria-live="polite">
+    ₹1,080.00
+</output>
             <button type="button"
             id="copy-btn"
             class="copy-btn"
@@ -376,6 +376,7 @@
                         </div>
 
                     </dl>
+                    </section>
                      <!-- Discount Comparison Table -->
 
                 <details class="discount-table-section">
