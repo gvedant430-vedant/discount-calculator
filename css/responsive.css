@@ -1,26 +1,226 @@
 
-/* Tablet Devices */
+/* ========================================
+   1. DESKTOP DEVICES
+======================================== */
 
-@media screen and (max-width: 768px) {
+@media screen and (min-width: 1024px) {
+
     .container {
-        max-width: 600px;
-        padding: 15px;
+        max-width: 580px;
     }
+
 }
 
-/* Mobile Devices */
+/* ========================================
+   2. TABLET DEVICES
+======================================== */
 
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 768px) {
+
     .container {
-        margin: 10px auto;
-        padding: 12px;
+        max-width: 580px;
+        margin: 15px auto;
+        padding: 0 15px;
     }
 
     .page-header h1 {
-        font-size: 24px;
+        font-size: 25px;
+    }
+
+    .calculator {
+        padding: 16px;
+    }
+
+}
+
+/* ========================================
+   3. MOBILE DEVICES
+======================================== */
+
+@media screen and (max-width: 480px) {
+
+    .container {
+        width: 100%;
+        margin: 10px auto;
+        padding: 0 12px;
+    }
+
+    .page-header h1 {
+        font-size: 23px;
     }
 
     .page-header p {
-        font-size: 13px;
+        font-size: 12px;
     }
+
+    .calculator {
+        padding: 12px;
+        border-radius: 6px;
+    }
+
+    #discount-form {
+        gap: 10px;
+    }
+
+    .type-btn {
+        font-size: 11px;
+        padding: 7px 3px;
+    }
+
+    .input-wrapper {
+        min-height: 38px;
+        padding: 0 8px;
+    }
+
+    .input-wrapper input {
+        font-size: 16px;
+    }
+
+    .quick-discounts {
+        gap: 4px;
+    }
+
+    .quick-btn {
+        font-size: 10px;
+        padding: 4px 7px;
+    }
+
+    .currency-options {
+        gap: 4px;
+    }
+
+    .currency-btn {
+        min-width: 26px;
+        padding: 4px 7px;
+        font-size: 11px;
+    }
+
+    .calculate-btn,
+    .reset-btn {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .result-section {
+        margin-top: 12px;
+        padding: 12px;
+    }
+
+    #final-price {
+        font-size: 27px;
+    }
+
+    .progress-bar {
+        height: 10px;
+    }
+
+    .progress-labels {
+        gap: 4px 8px;
+    }
+
+    .pay-label,
+    .save-label {
+        font-size: 10px;
+    }
+
+    .breakdown-row {
+        font-size: 11px;
+    }
+
+    .discount-table {
+        font-size: 11px;
+    }
+
+    .discount-table th,
+    .discount-table td {
+        padding: 6px;
+    }
+
+}
+
+/* ========================================
+   4. SMALL MOBILE DEVICES
+======================================== */
+
+@media screen and (max-width: 360px) {
+
+    .container {
+        padding: 0 8px;
+    }
+
+    .page-header h1 {
+        font-size: 21px;
+    }
+
+    .calculator {
+        padding: 10px;
+    }
+
+    .type-btn {
+        font-size: 10px;
+        padding: 7px 2px;
+    }
+
+    .quick-btn {
+        padding: 4px 6px;
+    }
+
+    .currency-group legend {
+        float: none;
+        margin-bottom: 4px;
+    }
+
+    .currency-options {
+        flex-wrap: wrap;
+    }
+
+    #final-price {
+        font-size: 24px;
+    }
+
+    .result-section {
+        padding: 10px;
+    }
+
+    .progress-labels {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .breakdown-row {
+        gap: 6px;
+    }
+
+}
+
+/* ========================================
+   5. TOUCH SCREEN DEVICES
+======================================== */
+
+@media (pointer: coarse) {
+
+    .type-btn,
+    .quick-btn,
+    .currency-btn,
+    .calculate-btn,
+    .reset-btn,
+    .share-btn {
+        min-height: 36px;
+    }
+
+    .copy-btn {
+        min-width: 32px;
+        min-height: 32px;
+    }
+
+    .copy-btn::before {
+        top: 7px;
+        left: 9px;
+    }
+
+    .copy-btn::after {
+        top: 10px;
+        left: 12px;
+    }
+
 }
