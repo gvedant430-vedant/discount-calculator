@@ -16,6 +16,10 @@
 </head>
 <body>
     <main class="container">
+        <!--================================================
+                           Page Header
+        ================================================-->
+        
         <header class="page-header">
             <h1>Discount Calculator</h1>
             <p>
@@ -25,6 +29,455 @@
                 original price before a discount.
             </p>
         </header>
+        <!--================================================
+             Calculator Section
+         =================================================-->
+         <section class ="calculator"
+         aria-label="Discount calculator">
+        <form id="discount-form">
+
+            <!--Discount Type---->
+            <fieldset class="discount-type-group">
+                <legend>Discount type</legend>
+                <div class="discount-types">
+                    <button type="button"
+                    class="type-btn active"
+                    data-type="percent"
+                    aria-pressed="true">
+                Percent off
+               </button>
+
+               <button type="button"
+                       class="type-btn"
+                       data-type="fixed"
+                       aria-pressed="false">
+                    Fixed Amount
+                </button>
+
+                <button type="button"
+                        class="type-btn"
+                        data-type="original"
+                        aria-pressed="false">
+                    Original price
+                </button>
+            </div>
+            </fieldset>
+
+            <!---Oiriginal Price--->
+            <div class="form-group">
+                <label for="original-price"
+                       id="price-label">
+                    Original price
+                </label>
+
+                <div class="input-wrapper">
+                    <span id="price-currency"
+                          class="input-symbol">₹</span>
+                          <input type="number"
+                          id="original-price"
+                          name="originalPrice"
+                          placeholder="Enter original Price"
+                          value="1200"
+                          min="0"
+                          step="any"
+                          required>
+                </div>
+            </div>
+
+            <!----Discount Input----->
+            <div class="form-group">
+                <label for="discount"
+                       id="discount-label">
+                    Discount
+                </label>
+
+                <div class="input-wrapper">
+                    <input type="number"
+                    id="discount"
+                    name="discount"
+                    placeholder="Enter Amout"
+                    value="10"
+                    min="0"
+                    max="100"
+                    step="any"
+                    required>
+
+                    <span id="discount-symbol"
+                    class="input-symbol">% off</span>
+                </div>
+            </div>
+
+            <!-------Quick Discount Buttons------>
+            <div class="quick-discounts"
+            id="quick-discounts">
+           
+            <button type="button"
+            class="quick-btn"
+            data-discount="5">5%
+        </button>
+        
+        <button type="button"
+            class="quick-btn active"
+            data-discount="10">10%
+        </button>
+ 
+        <button type="button"
+        class="quick-btn"
+        data-discount="15">15%
+    </button>
+
+    <button type="button"
+    class="quick-btn"
+    data-discount="20">20%</button>
+
+    <button type="button"
+    class="quick-btn"
+    data-discount="25">25%</button>
+
+    <button type="button"
+    class="quick-btn"
+    data-discount="30">30%</button>
+
+    <button type="button"
+    class="quick-btn"
+    data-discount="40">40%</button>
+
+    <button type="button"
+    class="quicl-btn"
+    data-discount="50">50%</button>
+
+    <button type="button"
+    class="quick-btn"
+    data-discount="70">70%</button>
+        </div>
+
+        <!----Sales Text---->
+        <div class="form-group">
+            <label for="sales-text">
+                Sales tax(optional)
+            </label>
+            <div class="input-wrapper">
+                <input type="number"
+                id="sales-tax"
+                name="salesTax"
+                placeholder="Enter sales tax"
+                value="0"
+                min="0"
+                step="any">
+
+                <span class="input-symbol">%</span>
+            </div>
+        </div>
+
+        <!-------Currency Selections----------->
+        <fieldset class="currency-group">
+            <legend>Currency</legend>
+            <div class="currency-options">
+                <button type="button"
+                class="currency-btn"
+                data-currency="$"
+                aria-label="US Dollar"
+                aria-pressed="false">$</button>
+
+                <button type="button"
+                                class="currency-btn"
+                                data-currency="€"
+                                aria-label="Euro"
+                                aria-pressed="false">€</button>
+
+
+                        <button type="button"
+                                class="currency-btn"
+                                data-currency="£"
+                                aria-label="British Pound"
+                                aria-pressed="false">£</button>
+
+                                <button type="button"
+                                class="currency-btn"
+                                data-currency="¥"
+                                aria-label="Japanese Yen"
+                                aria-pressed="false">¥</button>
+
+                                 <button type="button"
+                                class="currency-btn active"
+                                data-currency="₹"
+                                aria-label="Indian Rupee"
+                                aria-pressed="true">₹</button>
+
+
+                                <button type="button"
+                                class="currency-btn"
+                                data-currency=""
+                                aria-pressed="false">None</button>
+            </div>
+        </fieldset>
+
+        <!------------Error Message--------------------->
+        <p id="error-message"
+           class="error-message"
+            role="alert"
+            hidden>
+        </p>
+        
+        <!----------Action Buttons------->
+        <div class="action-buttons">
+            <button type="submit"
+                    id="calculate-btn"
+                    class="calculate-btn">
+                  Calculate
+                </button>
+
+                <button type="reset"
+                        id="reset-btn"
+                        class="reset-btn">
+                        Reset
+                    </button>
+                        
+        </div>
+    </form>
+
+      <!--=========================================
+      RESULT SECTION
+      =========================================-->
+
+      <section class="result-section"
+      id="result-section"
+      aria-label="Calculation result">
+      <!------Final Price---->
+
+      <div class="result-header">
+        <h2 id="result-title">Final price</h2>
+        <div class="final-price-wrapper">
+
+            <output type ="final-price"
+            for="original-price discount sales-tax"
+            aria-live="polite">
+            ₹1,080.00
+        </output>
+            <button type="button"
+            id="copy-btn"
+            class="copy-btn"
+            aria-label="Copy final price">
+          Copy
+    </button>       
+        </div>
+
+        <p class="savings-message">
+            You save
+
+            <strong id="total-savings">
+                 ₹120.00
+            </strong>
+
+            <span id="savings-percentage">
+                (10%)
+            </span>
+        </p>
+      </div>
+      <!--Savings progress Bar--->
+      <div class="progress-section">
+        <div class="progress-bar"
+        id="progress-bar"
+        role="img"
+        aria-label="You pay 90 percent and save 10 percent">
+    <div id="pay-bar"
+         class="pay-bar"></div>
+          <div id="save-bar"
+                             class="save-bar">
+                        </div>
+    </div>
+    <div class="progress-labels">
+
+                        <p class="pay-label">
+
+                            <span class="pay-indicator"
+                                  aria-hidden="true"></span>
+
+                            You pay
+
+                            <strong id="pay-amount">
+                                ₹1,080.00
+                            </strong>
+
+                        </p>
+
+                        <p class="save-label">
+
+                            <span class="save-indicator"
+                                  aria-hidden="true"></span>
+
+                            Save
+
+                            <strong id="save-amount">
+                                ₹120.00
+                            </strong>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                  <!-- Price Breakdown -->
+
+                <section class="price-breakdown"
+                         aria-label="Price breakdown">
+
+                    <dl class="breakdown-list">
+
+                        <div class="breakdown-row">
+
+                            <dt>Original price</dt>
+
+                            <dd id="breakdown-original">
+                                ₹1,200.00
+                            </dd>
+
+                        </div>
+
+                        <div class="breakdown-row">
+
+                            <dt>Discount</dt>
+
+                            <dd id="breakdown-discount">
+                                -₹120.00
+                            </dd>
+
+                        </div>
+
+                        <div class="breakdown-row">
+
+                            <dt>Price after discount</dt>
+
+                            <dd id="breakdown-price">
+                                ₹1,080.00
+                            </dd>
+
+                        </div>
+
+                        <div class="breakdown-row">
+
+                            <dt>Sales tax</dt>
+
+                            <dd id="breakdown-tax">
+                                ₹0.00
+                            </dd>
+
+                        </div>
+
+                        <div class="breakdown-row total-row">
+
+                            <dt>Final price</dt>
+
+                            <dd id="breakdown-final">
+                                ₹1,080.00
+                            </dd>
+
+                        </div>
+
+                    </dl>
+                     <!-- Discount Comparison Table -->
+
+                <details class="discount-table-section">
+
+                    <summary>Discount table</summary>
+
+                    <div class="table-wrapper">
+
+                        <table class="discount-table">
+
+                            <caption>
+                                Discount price comparison
+                            </caption>
+
+                            <thead>
+
+                                <tr>
+                                    <th scope="col">Discount</th>
+                                    <th scope="col">You save</th>
+                                    <th scope="col">Final price</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="discount-table-body">
+
+                                <tr>
+                                    <td>5%</td>
+                                    <td>₹60.00</td>
+                                    <td>₹1,140.00</td>
+                                </tr>
+
+                                <tr>
+                                    <td>10%</td>
+                                    <td>₹120.00</td>
+                                    <td>₹1,080.00</td>
+                                </tr>
+
+                                <tr>
+                                    <td>15%</td>
+                                    <td>₹180.00</td>
+                                    <td>₹1,020.00</td>
+                                </tr>
+
+                                <tr>
+                                    <td>20%</td>
+                                    <td>₹240.00</td>
+                                    <td>₹960.00</td>
+                                </tr>
+
+                                <tr>
+                                    <td>25%</td>
+                                    <td>₹300.00</td>
+                                    <td>₹900.00</td>
+                                </tr>
+
+                                <tr>
+                                    <td>30%</td>
+                                    <td>₹360.00</td>
+                                    <td>₹840.00</td>
+                                </tr>
+
+                                <tr>
+                                    <td>40%</td>
+                                    <td>₹480.00</td>
+                                    <td>₹720.00</td>
+                                </tr>
+
+                                <tr>
+                                    <td>50%</td>
+                                    <td>₹600.00</td>
+                                    <td>₹600.00</td>
+                                </tr>
+
+                                <tr>
+                                    <td>70%</td>
+                                    <td>₹840.00</td>
+                                    <td>₹360.00</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </details>
+
+                <!-- Share Button -->
+
+                <div class="share-section">
+
+                    <button type="button"
+                            id="share-btn"
+                            class="share-btn">
+                        Share result
+                    </button>
+
+                </div>
+
+    </section>
+        </section>
     </main>
 </body>
 </html>
